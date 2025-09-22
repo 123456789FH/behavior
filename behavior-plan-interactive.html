@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>خطة تعديل سلوك — التوجيه الطلابي (نموذج تفاعلي)</title>
+<style>
+  :root{
+    --ink:#0f172a; --soft:#f8fafc; --brand:#2563eb; --muted:#475569; --line:#e2e8f0; --accent:#10b981; --warn:#f59e0b;
+  }
+  html,body{height:100%;background:#fff;color:var(--ink);font-family:"Tajawal","Cairo",system-ui,-apple-system,"Segoe UI",Roboto,Arial;}
+  *{box-sizing:border-box}
+  .app{max-width:1100px;margin:24px auto;padding:20px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 6px 20px rgba(15,23,42,.06)}
+  header{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .title{display:flex;align-items:center;gap:12px}
+  .title h1{margin:0;font-size:22px;line-height:1.3}
+  .badge{font-size:12px;color:#fff;background:var(--brand);padding:6px 10px;border-radius:999px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap}
+  button,.btn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:14px;cursor:pointer}
+  button:hover{background:#f1f5f9}
+  .btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn-success{background:var(--accent);border-color:var(--accent);color:#063}
+  .grid{display:grid;gap:10px}
+  .g-2{grid-template-columns:repeat(2,1fr)}
+  .g-3{grid-template-columns:repeat(3,1fr)}
+  .g-4{grid-template-columns:repeat(4,1fr)}
+  label{font-size:13px;color:var(--muted);margin-bottom:4px;display:block}
+  input[type="text"], input[type="date"], input[type="number"], select, textarea{
+    width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px
+  }
+  textarea{min-height:72px;resize:vertical}
+  section{border:1px solid var(--line);border-radius:14px;padding:14px 14px 16px;margin-top:12px;background:#f8fafc}
+  section h2{margin:4px 0 10px 0;font-size:16px}
+  table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:12px;background:#fff;border:1px solid var(--line)}
+  th,td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+  th{background:#f8fafc;text-align:right;font-weight:600}
+  tr:last-child td{border-bottom:none}
+  .t-actions button{padding:6px 10px;font-size:12px}
+  footer{margin-top:18px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;gap:10px;flex-wrap:wrap}
+  .sig-grid{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}
+  .sig{border:1px dashed var(--line);border-radius:10px;padding:10px;background:#fff;min-height:72px}
+  .hint{font-size:12px;color:var(--muted)}
+  .sep{height:1px;background:var(--line);margin:16px 0}
+  .hidden{display:none !important}
+  .pill{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:999px;background:#eef2ff;font-size:12px}
+  .mini{font-size:12px;color:#64748b}
+  .warn{color:#b45309}
+  @media print{
+    .toolbar, .badge, .t-actions, .hint, .links-tools{display:none !important}
+    .app{box-shadow:none;border:none;margin:0;padding:0}
+    a[href]:after{content:" (" attr(href) ")"; font-size:11px; color:#475569}
+    input,select,textarea{border:1px solid #94a3b8 !important; background:#fff !important}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===== DATALISTS (Behavior-focused) ===== -->
+  <datalist id="behaviorTypeList">
+    <option value="ألفاظ غير لائقة"></option>
+    <option value="عدوان لفظي (سخرية/تنمّر)"></option>
+    <option value="عدوان جسدي (دفع/ضرب)"></option>
+    <option value="مقاطعة متكررة/إثارة فوضى"></option>
+    <option value="عدم اتباع التوجيهات"></option>
+    <option value="عدم احترام المعلمة/الزميلات"></option>
+    <option value="عبث بالممتلكات"></option>
+    <option value="انسحاب/عزلة"></option>
+    <option value="خروج من المقعد/التجول"></option>
+    <option value="تأخر/غياب"></option>
+  </datalist>
+  <datalist id="antecedentList">
+    <option value="مهمة صعبة/غير واضحة"></option>
+    <option value="انتقال مفاجئ بين الأنشطة"></option>
+    <option value="ضوضاء/ازدحام"></option>
+    <option value="ملل/انخفاض الدافعية"></option>
+    <option value="استفزاز من زميلة"></option>
+    <option value="وقت نهاية الحصة/قبل الفسحة"></option>
+    <option value="تغيير مكان الجلوس/المعلمة"></option>
+    <option value="جوع/تعب/قلة نوم"></option>
+  </datalist>
+  <datalist id="consequenceList">
+    <option value="يحصل على انتباه الزميلات"></option>
+    <option value="يتجنب المهمة/العمل"></option>
+    <option value="توبيخ فوري من المعلمة"></option>
+    <option value="فقدان امتياز/إرسال للإدارة"></option>
+    <option value="ضحك الزميلات (تعزيز غير مرغوب)"></option>
+    <option value="تأجيل المهمة/تغيير النشاط"></option>
+  </datalist>
+  <datalist id="replacementList">
+    <option value="استخدام لغة مهذبة بدل الألفاظ السيئة"></option>
+    <option value="رفع اليد قبل الحديث"></option>
+    <option value="الجلوس بثبات وطلب الاستئذان"></option>
+    <option value="طلب بطاقة استراحة هادئة"></option>
+    <option value="انتظار الدور والتعاون"></option>
+    <option value="الاعتذار عند الخطأ"></option>
+  </datalist>
+
+  <datalist id="goalsList">
+    <option value="خفض الألفاظ غير اللائقة إلى 0 مرات/حصة لمدة أسبوعين"></option>
+    <option value="رفع اليد قبل الحديث في 4/5 حصص أسبوعيًا"></option>
+    <option value="تقليل المقاطعة إلى ≤ 2 مرات/حصة لمدة 3 أسابيع"></option>
+    <option value="الالتزام بالجلوس طوال الحصة في 4/5 حصص"></option>
+    <option value="زيادة الوقت على المهمة إلى ≥ 80% من زمن الحصة"></option>
+    <option value="صفر حوادث عدوان جسدي خلال 4 أسابيع"></option>
+    <option value="0 سخرية/تنمّر لمدة 3 أسابيع متتالية"></option>
+    <option value="اتباع التوجيه الأول في 4/5 مواقف"></option>
+  </datalist>
+  <datalist id="measuresList">
+    <option value="تكرار السلوك/الحصة"></option>
+    <option value="تكرار السلوك/اليوم"></option>
+    <option value="مدة السلوك (دقائق)"></option>
+    <option value="الوقت على المهمة %"></option>
+    <option value="شدة السلوك (1–5)"></option>
+    <option value="عدد الإحالات/الأسبوع"></option>
+  </datalist>
+  <datalist id="durationList">
+    <option value="أسبوعان"></option>
+    <option value="3 أسابيع"></option>
+    <option value="4 أسابيع"></option>
+    <option value="6 أسابيع"></option>
+  </datalist>
+
+  <datalist id="actionsList">
+    <option value="عقد سلوكي"></option>
+    <option value="اقتصاد رمزي (نجوم/نقاط)"></option>
+    <option value="تعزيز فوري بالثناء/اختيار نشاط"></option>
+    <option value="زاوية هدوء/بطاقة استراحة"></option>
+    <option value="قصص اجتماعية/تمثيل أدوار"></option>
+    <option value="تدريب مهارات تواصل واحترام"></option>
+    <option value="تذكير بصري (ملصقات قواعد)"></option>
+    <option value="تغيير المقعد/تهيئة بيئة الصف"></option>
+    <option value="متابعة ذاتية/بطاقة تقرير يومي"></option>
+    <option value="شراكة ولي الأمر (جدول منزلي)"></option>
+    <option value="برنامج رفق: بدائل لغوية مهذبة"></option>
+  </datalist>
+  <datalist id="rolesList">
+    <option value="المعلمة"></option>
+    <option value="الموجهة الطلابية"></option>
+    <option value="الطالبة"></option>
+    <option value="ولي الأمر"></option>
+    <option value="قائدة المدرسة"></option>
+  </datalist>
+  <datalist id="toolsList">
+    <option value="بطاقة ملاحظة سلوكية"></option>
+    <option value="سجل متابعة يومي (DBRC)"></option>
+    <option value="عداد تكرار"></option>
+    <option value="مقياس الشدة (1–5)"></option>
+    <option value="نموذج عقد سلوكي"></option>
+    <option value="جدول النجوم/التعزيز"></option>
+    <option value="زاوية هدوء/بطاقة خروج"></option>
+    <option value="قصص اجتماعية"></option>
+  </datalist>
+  <datalist id="sessionActList">
+    <option value="مهارات تواصل واحترام (رفع اليد/انتظار الدور)"></option>
+    <option value="ضبط الانفعال والتنفس العميق"></option>
+    <option value="تمثيل أدوار لمواقف صفية"></option>
+    <option value="مراجعة قواعد الصف وتذكير بصري"></option>
+    <option value="متابعة بطاقة النجوم/العقد"></option>
+  </datalist>
+  <datalist id="durShortList">
+    <option value="10 دقائق"></option>
+    <option value="15 دقيقة"></option>
+    <option value="20 دقيقة"></option>
+    <option value="30 دقيقة"></option>
+    <option value="45 دقيقة"></option>
+  </datalist>
+  <datalist id="evalToolList">
+    <option value="تكرار/مدة/شدة (قبل/بعد)"></option>
+    <option value="بطاقة ملاحظة سلوكية"></option>
+    <option value="بطاقة تقرير يومي (متوسط أسبوعي)"></option>
+  </datalist>
+  <datalist id="contactMethodList">
+    <option value="اتصال هاتفي"></option>
+    <option value="رسالة واتساب"></option>
+    <option value="نموذج إلكتروني عبر المدرسة"></option>
+    <option value="لقاء حضوري"></option>
+    <option value="رسالة عبر منصة مدرستي"></option>
+  </datalist>
+  <datalist id="reinforcerList">
+    <option value="نجمة/ملصق تحفيزي"></option>
+    <option value="ثناء لفظي أمام الزميلات"></option>
+    <option value="وقت مفضل (5 دقائق)"></option>
+    <option value="اختيار نشاط/لعبة قصيرة"></option>
+    <option value="مهمة مساعدة المعلمة (قائدة الركن)"></option>
+  </datalist>
+  <datalist id="scheduleList">
+    <option value="تعزيز متواصل (كل حدوث)"></option>
+    <option value="تعزيز نسبي (كل 3 سلوكيات بديلة)"></option>
+    <option value="تعزيز فاصل (كل 10 دقائق بدون مخالفة)"></option>
+  </datalist>
+
+  <div class="app" id="app">
+    <header>
+      <div class="title">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H9l-5 3V7z" stroke="#2563eb" stroke-width="1.5" fill="#eff6ff"/>
+        </svg>
+        <div>
+          <h1>خطة تعديل سلوك — التوجيه الطلابي</h1>
+          <div class="hint">نموذج سلوكي صرف (بدون مواد دراسية) للتعبئة والطباعة — مع قوائم منسدلة جاهزة.</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" onclick="saveLocal()">حفظ محليًا</button>
+        <button class="btn" onclick="loadLocal()">استرجاع</button>
+        <button class="btn" onclick="resetForm()">تفريغ</button>
+        <button class="btn" onclick="exportJSON()">تصدير JSON</button>
+        <label class="btn links-tools" for="jsonFile" style="cursor:pointer">استيراد JSON</label>
+        <input id="jsonFile" type="file" accept=".json,application/json" class="hidden" onchange="importJSON(event)">
+        <button class="btn-primary" onclick="printPortrait()">طباعة (طولي)</button>
+        <button class="btn-primary" onclick="printLandscape()">طباعة (عرضي)</button>
+      </div>
+    </header>
+
+    <section>
+      <h2>بيانات الحالة</h2>
+      <div class="grid g-4">
+        <div><label>اسم الطالبة</label><input id="student_name" type="text" placeholder="اسم الطالبة"></div>
+        <div><label>الصف/الشعبة</label><input id="grade" type="text" placeholder="مثال: ثالث / أ"></div>
+        <div><label>تاريخ إعداد الخطة</label><input id="plan_date" type="date"></div>
+        <div><label>الموجهة الطلابية</label><input id="counselor" type="text" placeholder="اسم الموجهة"></div>
+      </div>
+      <div class="grid g-3" style="margin-top:10px">
+        <div><label>المعلمة</label><input id="teacher" type="text" placeholder="اسم معلمة الفصل"></div>
+        <div><label>نوع الحالة السلوكية</label><input list="behaviorTypeList" id="behavior_type" type="text" placeholder="اختر/اكتب نوع الحالة"></div>
+        <div><label>درجة الخطورة</label>
+          <select id="severity">
+            <option value="">اختيار</option>
+            <option>منخفض</option>
+            <option>متوسط</option>
+            <option>مرتفع</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid g-2" style="margin-top:10px">
+        <div><label>السلوك الظاهر</label><input list="behaviorTypeList" id="behavior_obs" type="text" placeholder="وصف موجز للسلوك"></div>
+        <div><label>السلوك البديل المرغوب</label><input list="replacementList" id="behavior_alt" type="text" placeholder="السلوك الإيجابي المطلوب"></div>
+      </div>
+      <div class="grid g-3" style="margin-top:10px">
+        <div><label>المثيرات المحتملة (A)</label><input list="antecedentList" id="antecedents" type="text" placeholder="افصلي بينها بفواصل"></div>
+        <div><label>النتائج الحالية (C)</label><input list="consequenceList" id="consequences" type="text" placeholder="ما الذي يحدث بعد السلوك؟"></div>
+        <div><label>ملاحظات إضافية</label><input id="notes" type="text" placeholder="ظروف/سياق/أوقات حدوث"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>خط الأساس (Baseline)</h2>
+      <div class="grid g-4">
+        <div><label>التكرار/الحصة</label><input id="baseline_freq" type="number" min="0" step="1" placeholder="عدد مرات السلوك"></div>
+        <div><label>المدة (دقائق/الحصة)</label><input id="baseline_dur" type="number" min="0" step="1" placeholder="دقائق"></div>
+        <div><label>الشدة (1–5)</label><input id="baseline_int" type="number" min="1" max="5" step="1" placeholder="1-5"></div>
+        <div><label>الوقت على المهمة %</label><input id="baseline_oot" type="number" min="0" max="100" step="1" placeholder="%"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>أهداف سلوكية قابلة للقياس</h2>
+      <div class="hint">اختاري من القوائم أو اكتبي نصًا خاصًا.</div>
+      <table id="goalsTable">
+        <thead>
+          <tr>
+            <th>السلوك المستهدف</th>
+            <th>السلوك البديل</th>
+            <th>مؤشر القياس</th>
+            <th>المدة</th>
+            <th class="t-actions">إجراء</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div style="margin-top:8px">
+        <button onclick="addGoalRow()" class="btn-success">+ إضافة هدف</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>التدخلات السلوكية</h2>
+      <table id="actionsTable">
+        <thead>
+          <tr>
+            <th>نوع التدخل/الاستراتيجية</th>
+            <th>المسؤول</th>
+            <th>الأداة/الوسيلة</th>
+            <th>تاريخ البدء</th>
+            <th>تاريخ الانتهاء</th>
+            <th class="t-actions">إجراء</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div style="margin-top:8px">
+        <button onclick="addActionRow()" class="btn-success">+ إضافة تدخل</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>خطة التعزيز</h2>
+      <table id="reinforceTable">
+        <thead>
+          <tr>
+            <th>المعزز</th>
+            <th>المعيار للحصول عليه</th>
+            <th>جدولة التعزيز</th>
+            <th class="t-actions">إجراء</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div style="margin-top:8px">
+        <button onclick="addReinforceRow()" class="btn-success">+ إضافة معزز</button>
+      </div>
+      <div class="mini">مثال معيار: جمع 5 نجوم/اليوم أو عدم حدوث السلوك في الحصة.</div>
+    </section>
+
+    <section>
+      <h2>سجل المتابعة اليومية (DBRC)</h2>
+      <table id="dbrcTable">
+        <thead>
+          <tr>
+            <th>التاريخ</th>
+            <th>الحصة</th>
+            <th>تكرار السلوك</th>
+            <th>على المهمة %</th>
+            <th>تقديم تعزيز؟</th>
+            <th>ملاحظات</th>
+            <th class="t-actions">إجراء</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div style="margin-top:8px">
+        <button onclick="addDBRCRow()" class="btn-success">+ إضافة سطر متابعة</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>التقييم القبلي/البعدي</h2>
+      <table id="evalTable">
+        <thead>
+          <tr>
+            <th>الأداة</th>
+            <th>خط الأساس (قبل)</th>
+            <th>بعد الخطة</th>
+            <th>التحسن</th>
+            <th class="t-actions">إجراء</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div style="margin-top:8px">
+        <button onclick="addEvalRow()" class="btn-success">+ إضافة أداة تقييم</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>تواصل ولي الأمر</h2>
+      <table id="parentTable">
+        <thead>
+          <tr>
+            <th>التاريخ</th>
+            <th>وسيلة التواصل</th>
+            <th>ملخص التواصل</th>
+            <th class="t-actions">إجراء</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div style="margin-top:8px">
+        <button onclick="addParentRow()" class="btn-success">+ إضافة تواصل</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>النتائج والتوصيات</h2>
+      <div class="grid g-2">
+        <div>
+          <label>نتيجة الخطة</label>
+          <select id="outcome_select" onchange="presetTo('outcome_select','outcome')">
+            <option value="">— اختيار نتيجة جاهزة —</option>
+            <option value="انخفاض التكرار إلى المستوى المستهدف وتحسّن ملحوظ في احترام القواعد.">تحقق الهدف السلوكي</option>
+            <option value="تحقّق جزئي: انخفاض واضح لكن دون الوصول للمستهدف؛ تمديد أسبوعين مع تعديل التدخل.">تحقّق جزئي (تمديد)</option>
+            <option value="لم يتحقق الهدف؛ يلزم مراجعة أعمق (ABC) ورفع مستوى الدعم.">لم يتحقق (تصعيد الدعم)</option>
+          </select>
+          <textarea id="outcome" placeholder="لخّصي النتيجة بالأرقام (تكرار/شدة/مدة/على المهمة)"></textarea>
+        </div>
+        <div>
+          <label>التوصيات</label>
+          <select id="recs_select" onchange="presetTo('recs_select','recs')">
+            <option value="">— اختيار توصية جاهزة —</option>
+            <option value="الاستمرار في التعزيز أسبوعين مع تقليل الجدولة تدريجيًا (التلاشي).">استمرار التعزيز مع التلاشي</option>
+            <option value="تحديث العقد السلوكي وإشراك الأسرة ببطاقة تقرير يومية.">تحديث العقد وإشراك الأسرة</option>
+            <option value="إحالة لغرفة المصادر/خدمات الدعم الطلابي عند الحاجة.">إحالة للدعم</option>
+            <option value="متابعة شهرية لمدة فصل دراسي ومراجعة المؤشرات.">متابعة شهرية</option>
+          </select>
+          <textarea id="recs" placeholder="توصيات عملية قصيرة وواضحة"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>الميثاق السلوكي (اختياري)</h2>
+      <textarea id="pledge" placeholder="أتعهد بالالتزام بالقواعد الصفية واستخدام لغة مهذبة ورفع اليد قبل الحديث..."></textarea>
+    </section>
+
+    <section>
+      <h2>التواقيع</h2>
+      <div class="sig-grid">
+        <div class="sig"><label>المعلمة</label><div contenteditable="true" class="sigpad" style="min-height:36px"></div></div>
+        <div class="sig"><label>الموجهة الطلابية</label><div contenteditable="true" class="sigpad" style="min-height:36px"></div></div>
+        <div class="sig"><label>قائدة المدرسة</label><div contenteditable="true" class="sigpad" style="min-height:36px"></div></div>
+        <div class="sig"><label>ولي الأمر</label><div contenteditable="true" class="sigpad" style="min-height:36px"></div></div>
+      </div>
+      <div class="sep"></div>
+      <footer>
+        <div class="pill">يمكن تعديل الهوية من أعلى الصفحة ثم الطباعة</div>
+        <div style="margin-inline-start:auto;font-weight:600">برمجة وفكرة <span style="white-space:nowrap">الأستاذة فاطمة هزازي</span></div>
+      </footer>
+    </section>
+  </div>
+
+<script>
+  const KEY = "behaviorPlanV1";
+
+  function addRow(tbody, cells){
+    const tr=document.createElement('tr');
+    cells.forEach(c=>{
+      const td=document.createElement('td');
+      if(typeof c==="string"){ td.innerHTML=c; }
+      else { td.appendChild(c); }
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  }
+
+  function iconDel(onclick){
+    const b=document.createElement('button');
+    b.textContent="حذف";
+    b.type="button";
+    b.onclick=onclick;
+    return b;
+  }
+
+  function addGoalRow(){
+    const tb=document.querySelector("#goalsTable tbody");
+    addRow(tb,[
+      '<input list="goalsList" type="text" placeholder="السلوك المستهدف (مثال: مقاطعة/ألفاظ...)">',
+      '<input list="replacementList" type="text" placeholder="السلوك البديل (رفع اليد/لغة مهذبة...)">',
+      '<input list="measuresList" type="text" placeholder="مؤشر قياس (تكرار/مدة/شدة/%)">',
+      '<input list="durationList" type="text" placeholder="أسبوعان/4 أسابيع...">',
+      iconDel(e=>e.target.closest("tr").remove())
+    ]);
+  }
+
+  function addActionRow(){
+    const tb=document.querySelector("#actionsTable tbody");
+    addRow(tb,[
+      '<input list="actionsList" type="text" placeholder="نوع التدخل/الاستراتيجية">',
+      '<input list="rolesList" type="text" placeholder="المسؤول">',
+      '<input list="toolsList" type="text" placeholder="الأداة/الوسيلة">',
+      '<input type="date">',
+      '<input type="date">',
+      iconDel(e=>e.target.closest("tr").remove())
+    ]);
+  }
+
+  function addReinforceRow(){
+    const tb=document.querySelector("#reinforceTable tbody");
+    addRow(tb,[
+      '<input list="reinforcerList" type="text" placeholder="نوع المعزز">',
+      '<input type="text" placeholder="المعيار (مثال: 5 نجوم/اليوم)">',
+      '<input list="scheduleList" type="text" placeholder="جدولة التعزيز">',
+      iconDel(e=>e.target.closest("tr").remove())
+    ]);
+  }
+
+  function addDBRCRow(){
+    const tb=document.querySelector("#dbrcTable tbody");
+    addRow(tb,[
+      '<input type="date">',
+      '<input type="text" placeholder="رقم الحصة/الموقف">',
+      '<input type="number" min="0" step="1" placeholder="عدد">',
+      '<input type="number" min="0" max="100" step="1" placeholder="%">',
+      '<select><option></option><option>نعم</option><option>لا</option></select>',
+      '<input type="text" placeholder="ملاحظة مختصرة">',
+      iconDel(e=>e.target.closest("tr").remove())
+    ]);
+  }
+
+  function addEvalRow(){
+    const tb=document.querySelector("#evalTable tbody");
+    addRow(tb,[
+      '<input list="evalToolList" type="text" placeholder="الأداة السلوكية">',
+      '<input type="text" placeholder="خط الأساس (قبل)">',
+      '<input type="text" placeholder="بعد الخطة">',
+      '<input type="text" placeholder="نسبة/مقدار التحسن">',
+      iconDel(e=>e.target.closest("tr").remove())
+    ]);
+  }
+
+  function addParentRow(){
+    const tb=document.querySelector("#parentTable tbody");
+    addRow(tb,[
+      '<input type="date">',
+      '<input list="contactMethodList" type="text" placeholder="اتصال/رسالة/لقاء...">',
+      '<input type="text" placeholder="ملخص وتوصيات">',
+      iconDel(e=>e.target.closest("tr").remove())
+    ]);
+  }
+
+  // Seed default rows
+  ["addGoalRow","addActionRow","addReinforceRow","addDBRCRow","addEvalRow","addParentRow"].forEach(fn=>window[fn]());
+
+  function collectForm(){
+    const data={};
+    ["student_name","grade","plan_date","counselor","teacher","behavior_type","severity","behavior_obs","behavior_alt","antecedents","consequences","notes","baseline_freq","baseline_dur","baseline_int","baseline_oot","outcome","recs","pledge"].forEach(id=>{
+      const el=document.getElementById(id);
+      data[id]=el ? el.value : "";
+    });
+    function rowsOf(tableId){
+      const rows=[];
+      document.querySelectorAll("#"+tableId+" tbody tr").forEach(tr=>{
+        const inputs=[...tr.querySelectorAll("input,textarea,select")].map(i=>i.value);
+        rows.push(inputs);
+      });
+      return rows;
+    }
+    data.goals=rowsOf("goalsTable");
+    data.actions=rowsOf("actionsTable");
+    data.reinforcers=rowsOf("reinforceTable");
+    data.dbrc=rowsOf("dbrcTable");
+    data.evals=rowsOf("evalTable");
+    data.parents=rowsOf("parentTable");
+    data.sigs=[...document.querySelectorAll(".sig .sigpad")].map(d=>d.innerHTML);
+    return data;
+  }
+
+  function fillForm(data){
+    function setVal(id,val){ const el=document.getElementById(id); if(el) el.value = val || ""; }
+    ["student_name","grade","plan_date","counselor","teacher","behavior_type","severity","behavior_obs","behavior_alt","antecedents","consequences","notes","baseline_freq","baseline_dur","baseline_int","baseline_oot","outcome","recs","pledge"].forEach(id=>setVal(id,data[id]));
+
+    function fillTable(tableId, rows, adder){
+      const tb=document.querySelector("#"+tableId+" tbody");
+      tb.innerHTML="";
+      (rows||[]).forEach(r=>{
+        adder();
+        const last=tb.lastElementChild;
+        [...last.querySelectorAll("input,textarea,select")].forEach((inp,i)=>{ inp.value = (r[i]||""); });
+      });
+      if((rows||[]).length===0){ adder(); }
+    }
+    fillTable("goalsTable", data.goals, addGoalRow);
+    fillTable("actionsTable", data.actions, addActionRow);
+    fillTable("reinforceTable", data.reinforcers, addReinforceRow);
+    fillTable("dbrcTable", data.dbrc, addDBRCRow);
+    fillTable("evalTable", data.evals, addEvalRow);
+    fillTable("parentTable", data.parents, addParentRow);
+    (data.sigs||[]).forEach((html,i)=>{
+      const el=document.querySelectorAll(".sig .sigpad")[i];
+      if(el){ el.innerHTML = html; }
+    });
+  }
+
+  function saveLocal(){
+    localStorage.setItem(KEY, JSON.stringify(collectForm()));
+    alert("✅ تم الحفظ محليًا على هذا الجهاز.");
+  }
+  function loadLocal(){
+    const raw=localStorage.getItem(KEY);
+    if(!raw){ alert("لا يوجد حفظ سابق."); return; }
+    try{ fillForm(JSON.parse(raw)); alert("تم الاسترجاع."); }catch(e){ alert("تعذر الاسترجاع."); }
+  }
+  function resetForm(){
+    if(!confirm("هل تريدين تفريغ جميع الحقول؟")) return;
+    document.querySelectorAll("input,textarea,select").forEach(el=>{ if(el.type==='date') el.value=''; else el.value=''; });
+    document.querySelectorAll(".sig .sigpad").forEach(el=>el.innerHTML="");
+  }
+  function exportJSON(){
+    const blob=new Blob([JSON.stringify(collectForm(),null,2)],{type:"application/json"});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    const n = (document.getElementById('student_name').value || 'خطة_سلوكية') + ".json";
+    a.download=n; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
+  function importJSON(ev){
+    const file=ev.target.files[0]; if(!file) return;
+    const fr=new FileReader();
+    fr.onload = () => {
+      try{ const data=JSON.parse(fr.result); fillForm(data); alert("تم الاستيراد بنجاح."); }
+      catch(e){ alert("صيغة الملف غير صحيحة."); }
+    };
+    fr.readAsText(file,"utf-8");
+  }
+
+  function setPrintOrientation(mode){
+    let s=document.getElementById("print-orientation");
+    if(!s){ s=document.createElement("style"); s.id="print-orientation"; document.head.appendChild(s); }
+    if(mode==="landscape"){
+      s.textContent="@page{ size: A4 landscape; margin: 12mm }";
+    }else{
+      s.textContent="@page{ size: A4 portrait; margin: 12mm }";
+    }
+  }
+  function printPortrait(){ setPrintOrientation("portrait"); window.print(); }
+  function printLandscape(){ setPrintOrientation("landscape"); window.print(); }
+
+  function presetTo(selectId, targetId){
+    const sel = document.getElementById(selectId);
+    const val = sel ? sel.value : "";
+    const ta = document.getElementById(targetId);
+    if(ta && val){ ta.value = val; }
+  }
+
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){ fillForm(JSON.parse(raw)); }
+  }catch{}
+
+</script>
+</body>
+</html>
